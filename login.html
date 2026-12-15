@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Form ♡ </title>
+</head>
+
+<body>
+
+<h2 style="color: pink; font-size: 36px;">Login ♡ </h2> 
+
+
+<form id="loginForm" style="color: pink;">
+
+<label for="username">Username:</label>
+<input type="text"
+id="username"
+name="username"
+autofocus
+required>
+
+<br><br>
+
+<label for="password">Password:</label>
+<input type="password"
+id="password"
+name="password"
+required>
+
+<br><br>
+
+<input type="submit" id="loginBtn" value="Login" style="background-color: #e6a9c8; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer;">
+
+</form>
+
+
+<p id="errorMessage" style="color: red;"></p>
+<p id="attemptsDisplay">Attempts left: 3</p>
+
+<script>
+    
+    const validUsername = "alyssapagatpat";
+    const validPassword = "alypagatpat246";
+
+    
+    let attemptsLeft = 3;
+
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const errorMessage = document.getElementById("errorMessage");
+    const attemptsDisplay = document.getElementById("attemptsDisplay");
+
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        if (attemptsLeft <= 0) return;
+
+        const enteredUsername = document.getElementById("username").value;
+        const enteredPassword = document.getElementById("password").value;
+
+        
+        if (enteredUsername === validUsername && enteredPassword === validPassword) {
+            errorMessage.style.color = "green";
+            errorMessage.textContent = "Login successful!";
+        } else {
+            attemptsLeft--;
+            errorMessage.style.color = "red";
+            errorMessage.textContent = "Invalid credential";
+            attemptsDisplay.textContent = "Attempts left: " + attemptsLeft;
+
+           
+            if (attemptsLeft === 0) {
+                loginBtn.disabled = true;
+                document.getElementById("username").disabled = true;
+                document.getElementById("password").disabled = true;
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
